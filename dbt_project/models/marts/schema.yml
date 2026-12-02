@@ -1,0 +1,22 @@
+﻿version: 2
+
+models:
+  - name: dim_cities
+    columns:
+      - name: city_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_weather_daily
+    columns:
+      - name: weather_sk
+        tests:
+          - unique
+          - not_null
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id

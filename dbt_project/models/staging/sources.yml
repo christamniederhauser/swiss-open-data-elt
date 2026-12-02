@@ -1,0 +1,8 @@
+﻿version: 2
+
+sources:
+  - name: bronze
+    database: SWISS_DATA_DB
+    schema: BRONZE
+    tables:
+      - name: raw_swiss_weather
